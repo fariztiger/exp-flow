@@ -1,2 +1,7 @@
-# exp-flow
-explain by flow
+# Flowline — visual flow explainer
+
+Run with Node.js 20+: `node server.cjs`, then open http://localhost:4700. Set `PORT` to use another port. This is a diagramming/presentation tool, not an automation engine or payment integration.
+
+A new board starts with an illustrative GO/NO-GO payment example. Its payment-before-AI sequence is a design assumption, not an assertion about an existing system. Drag nodes to rearrange. Select a node and choose Edit, or Add node. To connect: select source, press Connect nodes, select destination, enter a label, and choose Both, GO only or NO-GO only. Select an edge to edit/delete it. Switch GO / NO-GO to see the animated paths. Use zoom/scroll for small screens. Example is replaceable. JSON export/import is a manual backup.
+
+Share view generates a separate read-only bearer link. A viewer can select an animation path independently and receives live updates over SSE; the viewer cannot edit. The editor address is a separate secret. Anyone holding either link has its respective access; do not put confidential or sensitive data here. A single editor is recommended; concurrent edits use revision checks, and conflicts require manual recovery. The server stores boards in memory only: restart/deployment loses boards; idle cleanup occurs after 24 hours without activity or connected viewers. A live preview may not be reachable externally. Production use requires persistent storage, proper authentication, access revocation, rate limiting, deployment/security review and an SSE-capable proxy.
